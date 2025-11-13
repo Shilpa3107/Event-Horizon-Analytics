@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -122,9 +122,15 @@ export default function Dashboard() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       siteId: "site-abc-123",
-      date: new Date(),
+      date: undefined, // Set initially to undefined
     },
   });
+
+  // Set the date on the client-side to avoid hydration mismatch
+  useEffect(() => {
+    form.setValue("date", new Date());
+  }, [form]);
+
 
   async function onSubmit(values: FormValues) {
     setLoading(true);
