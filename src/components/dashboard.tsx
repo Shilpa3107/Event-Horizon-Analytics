@@ -117,20 +117,19 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const { toast } = useToast();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       siteId: "site-abc-123",
-      date: undefined, // Set initially to undefined
+      date: new Date(),
     },
   });
-
-  // Set the date on the client-side to avoid hydration mismatch
-  useEffect(() => {
-    form.setValue("date", new Date());
-  }, [form]);
-
 
   async function onSubmit(values: FormValues) {
     setLoading(true);
@@ -211,6 +210,7 @@ export default function Dashboard() {
                 </CardDescription>
                 </CardHeader>
                 <CardContent>
+                {isClient ? (
                 <Form {...form}>
                     <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                     <FormField
@@ -277,6 +277,19 @@ export default function Dashboard() {
                     </Button>
                     </form>
                 </Form>
+                ) : (
+                  <div className="space-y-6">
+                    <div className="space-y-2">
+                      <Skeleton className="h-4 w-1/4" />
+                      <Skeleton className="h-10 w-full" />
+                    </div>
+                    <div className="space-y-2">
+                      <Skeleton className="h-4 w-1/4" />
+                      <Skeleton className="h-10 w-full" />
+                    </div>
+                    <Skeleton className="h-10 w-full" />
+                  </div>
+                )}
                 </CardContent>
             </Card>
 
