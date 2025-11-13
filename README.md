@@ -117,4 +117,3 @@ curl "http://localhost:9002/api/stats?site_id=site-abc-123&date=$(date +'%Y-%m-%
   ]
 }
 ```
-# Event-Horizon-Analytics
